@@ -893,6 +893,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(10px);
+      cursor: pointer;
       transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
     }
 
@@ -1157,19 +1158,19 @@
     }
 
     /* =============================================
-       MODAL (PROJECT DETAIL)
+       MODAL (PROJECT DETAIL + IMAGE CAROUSEL)
        ============================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(4, 8, 6, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(4, 8, 6, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -1183,14 +1184,16 @@
     }
 
     .modal-panel {
+      position: relative;
       width: 100%;
-      max-width: 560px;
-      border-radius: 18px;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
       background: #0f1914;
       border: 1px solid var(--accent-border);
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
-      transform: scale(0.96) translateY(8px);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.72);
+      transform: scale(0.96) translateY(10px);
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1198,33 +1201,188 @@
       transform: scale(1) translateY(0);
     }
 
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
     .modal-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 15;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-secondary);
-      transition: background var(--transition), color var(--transition);
+      color: #f1f5f2;
+      background: rgba(11, 18, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
     }
 
     .modal-close:hover {
       background: var(--accent-soft);
+      border-color: var(--accent-border);
       color: var(--accent);
     }
 
+    /* Carousel Top Area */
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 45%, rgba(74, 222, 128, 0.11), transparent 70%),
+        #0a110d;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide {
+      position: relative;
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .carousel-slide.no-img img {
+      display: none;
+    }
+
+    .carousel-slide.no-img .carousel-fallback {
+      display: flex;
+    }
+
+    .carousel-fallback svg {
+      color: var(--accent);
+      opacity: 0.7;
+    }
+
+    .carousel-fallback-name {
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .carousel-fallback-hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Demo / Document Button in top-right of image */
+    .carousel-demo-btn {
+      position: absolute;
+      top: 12px;
+      right: 54px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f4f7f5;
+      color: #0b120e;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .carousel-demo-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Carousel Arrows */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 18, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f2;
+      backdrop-filter: blur(6px);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    /* Carousel Dots / Pills */
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(11, 18, 14, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 220ms ease, background 220ms ease;
+    }
+
+    .carousel-dot.active {
+      width: 20px;
+      background: var(--accent);
+    }
+
     .modal-body {
-      padding: 22px;
+      padding: 24px 24px 26px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1239,41 +1397,38 @@
     }
 
     .modal-title {
-      font-size: 1.32rem;
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
       font-weight: 700;
       color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .modal-desc {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      line-height: 1.7;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
     }
 
     .modal-highlights {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       padding: 14px 16px;
       border-radius: 12px;
-      background: rgba(11, 18, 14, 0.75);
+      background: rgba(11, 18, 14, 0.72);
       border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
       color: var(--text-secondary);
     }
 
     .modal-highlights li {
       display: flex;
-      gap: 8px;
+      gap: 9px;
       align-items: flex-start;
     }
 
     .modal-highlights li span.prompt {
       color: var(--accent);
+      font-family: var(--font-mono);
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     /* =============================================
@@ -1699,7 +1854,7 @@
 
         <div class="projects-grid">
           <!-- Proyek 1 -->
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-project="0" tabindex="0" role="button" aria-label="Buka detail proyek Sistem Informasi Kepegawaian Perguruan Tinggi">
             <div class="project-top">
               <div class="folder-box" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1735,7 +1890,7 @@
           </article>
 
           <!-- Proyek 2 -->
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-project="1" tabindex="0" role="button" aria-label="Buka detail proyek Sistem Informasi HRIS dan Rekrutmen Yayasan">
             <div class="project-top">
               <div class="folder-box" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1771,7 +1926,7 @@
           </article>
 
           <!-- Proyek 3 -->
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-project="2" tabindex="0" role="button" aria-label="Buka detail proyek Simulasi ERP End-to-End – Sistemin.ID">
             <div class="project-top">
               <div class="folder-box" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1931,27 +2086,44 @@
     </section>
   </main>
 
-  <!-- Project Detail Modal -->
+  <!-- Project Detail Modal with Image Carousel -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-panel">
-      <div class="modal-header">
-        <div class="terminal-dots" aria-hidden="true">
-          <span class="dot-r"></span>
-          <span class="dot-y"></span>
-          <span class="dot-g"></span>
-        </div>
-        <span class="terminal-title" id="modalFile">project_detail.log</span>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail proyek">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail proyek">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Top Area: Image Slider / Carousel -->
+      <div class="carousel-wrap" aria-label="Galeri screenshot proyek">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="carousel-demo-btn" id="modalDemoBtn">
+          <span id="modalDemoLabel">View Demo</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <div class="carousel-track" id="carouselTrack"></div>
+
+        <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Screenshot sebelumnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
+
+        <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Screenshot berikutnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="carousel-dots" id="carouselDots" aria-label="Indikator slide"></div>
       </div>
+
+      <!-- Bottom Area: Project Details -->
       <div class="modal-body">
         <p class="modal-meta" id="modalMeta"></p>
         <h3 class="modal-title" id="modalTitle"></h3>
-        <p class="modal-desc" id="modalDesc"></p>
         <ul class="modal-highlights" id="modalHighlights"></ul>
         <div class="tags" id="modalTags"></div>
       </div>
@@ -2086,13 +2258,19 @@
         });
       }
 
-      // 7. Lightweight Project Detail Modal
+      // 7. Project Detail Modal with Image Carousel
+      // Tinggal ganti nama file di array `images`, `demoLabel`, dan `demoUrl` sesuai kebutuhan Anda.
       const projectData = [
         {
-          file: 'kepegawaian_pt.log',
-          meta: 'WEB APP & QA • 2026',
+          meta: 'PROYEK UAS • 2026',
           title: 'Sistem Informasi Kepegawaian Perguruan Tinggi',
-          desc: 'Implementasi aplikasi kepegawaian berbasis peran (dosen, rektor, staf) dan presensi lokasi hasil handover proyek UAS Manajemen Proyek menggunakan kolaborasi GitHub.',
+          demoLabel: 'View Demo',
+          demoUrl: 'https://github.com/', // Ganti dengan link GitHub / Demo Anda
+          images: [
+            'images/manpro-1.png',
+            'images/manpro-2.png',
+            'images/manpro-3.png'
+          ],
           highlights: [
             'Alur akses berbasis peran untuk dosen, rektor, dan staf.',
             'Fitur presensi berbasis lokasi terintegrasi basis data MySQL.',
@@ -2101,10 +2279,14 @@
           tags: ['PHP', 'MySQL', 'GitHub', 'QA Testing']
         },
         {
-          file: 'hris_rekrutmen.log',
           meta: 'DATABASE & SYSTEM • 2025',
           title: 'Sistem Informasi HRIS & Rekrutmen Yayasan',
-          desc: 'Perancangan dan implementasi basis data untuk pengelolaan pelamar, unggah berkas, status karyawan, cuti, dan KHL.',
+          demoLabel: 'Lihat Dokumen',
+          demoUrl: 'https://drive.google.com/', // Ganti dengan link Google Drive PDF / GitHub Anda
+          images: [
+            'images/hris-1.png',
+            'images/hris-2.png'
+          ],
           highlights: [
             'Pemodelan Entity Relationship Diagram (ERD) terstruktur.',
             'Pengelolaan data pelamar dan fitur unggah berkas administrasi.',
@@ -2113,10 +2295,14 @@
           tags: ['SQL', 'MySQL', 'ERD', 'PHP']
         },
         {
-          file: 'erp_sistemin.log',
           meta: 'ERP SIMULATION • 2026',
           title: 'Simulasi ERP End-to-End – Sistemin.ID',
-          desc: 'Pemodelan alur bisnis Order-to-Cash dan Procure-to-Pay pada platform Odoo ERP.',
+          demoLabel: 'Lihat Dokumen',
+          demoUrl: 'https://drive.google.com/', // Ganti dengan link Google Drive PDF / Demo Odoo Anda
+          images: [
+            'images/erp-1.png',
+            'images/erp-2.png'
+          ],
           highlights: [
             'Pemetaan dan simulasi siklus Order-to-Cash end-to-end.',
             'Pemetaan dan simulasi siklus Procure-to-Pay lintas modul.',
@@ -2128,21 +2314,100 @@
 
       const modal = document.getElementById('projectModal');
       const modalClose = document.getElementById('modalClose');
-      const modalFile = document.getElementById('modalFile');
+      const modalDemoBtn = document.getElementById('modalDemoBtn');
+      const modalDemoLabel = document.getElementById('modalDemoLabel');
       const modalMeta = document.getElementById('modalMeta');
       const modalTitle = document.getElementById('modalTitle');
-      const modalDesc = document.getElementById('modalDesc');
       const modalHighlights = document.getElementById('modalHighlights');
       const modalTags = document.getElementById('modalTags');
+
+      const carouselTrack = document.getElementById('carouselTrack');
+      const carouselDots = document.getElementById('carouselDots');
+      const carouselPrev = document.getElementById('carouselPrev');
+      const carouselNext = document.getElementById('carouselNext');
+
+      let activeImages = [];
+      let currentSlide = 0;
+
+      function updateCarousel() {
+        carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+        const dots = carouselDots.querySelectorAll('.carousel-dot');
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentSlide);
+        });
+      }
+
+      function goToSlide(index) {
+        if (!activeImages.length) return;
+        currentSlide = (index + activeImages.length) % activeImages.length;
+        updateCarousel();
+      }
 
       function openProjectModal(index) {
         const item = projectData[index];
         if (!item) return;
 
-        modalFile.textContent = item.file;
+        activeImages = item.images || [];
+        currentSlide = 0;
+
+        // Populate demo/document button
+        if (item.demoUrl) {
+          modalDemoBtn.href = item.demoUrl;
+          modalDemoLabel.textContent = item.demoLabel || 'View Demo';
+          modalDemoBtn.style.display = 'inline-flex';
+        } else {
+          modalDemoBtn.style.display = 'none';
+        }
+
+        // Render slides with graceful placeholder fallback
+        carouselTrack.innerHTML = '';
+        carouselDots.innerHTML = '';
+
+        activeImages.forEach((src, i) => {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `${item.title} - Screenshot ${i + 1}`;
+          img.loading = 'eager';
+          img.addEventListener('error', () => {
+            slide.classList.add('no-img');
+          });
+
+          const fallback = document.createElement('div');
+          fallback.className = 'carousel-fallback';
+          fallback.innerHTML = `
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span class="carousel-fallback-name">${src}</span>
+            <span class="carousel-fallback-hint">Tambahkan file screenshot di folder images/</span>
+          `;
+
+          slide.appendChild(img);
+          slide.appendChild(fallback);
+          carouselTrack.appendChild(slide);
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', `Tampilkan screenshot ${i + 1}`);
+          dot.addEventListener('click', () => goToSlide(i));
+          carouselDots.appendChild(dot);
+        });
+
+        const showControls = activeImages.length > 1;
+        carouselPrev.style.display = showControls ? 'inline-flex' : 'none';
+        carouselNext.style.display = showControls ? 'inline-flex' : 'none';
+        carouselDots.style.display = showControls ? 'flex' : 'none';
+
+        updateCarousel();
+
         modalMeta.textContent = item.meta;
         modalTitle.textContent = item.title;
-        modalDesc.textContent = item.desc;
 
         modalHighlights.innerHTML = item.highlights
           .map((line) => `<li><span class="prompt">&gt;</span><span>${line}</span></li>`)
@@ -2163,8 +2428,32 @@
         document.body.style.overflow = '';
       }
 
+      carouselPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+      carouselNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      // Keyboard navigation while modal is open
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+        if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+      });
+
+      // Open modal when clicking anywhere on a project card (or pressing Enter/Space)
+      document.querySelectorAll('.project-card[data-project]').forEach((card) => {
+        card.addEventListener('click', () => {
+          openProjectModal(Number(card.dataset.project));
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProjectModal(Number(card.dataset.project));
+          }
+        });
+      });
+
       document.querySelectorAll('.project-open-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           openProjectModal(Number(btn.dataset.project));
         });
       });
